@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salón La Negra | Belleza y Estilo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --onyx:#100D0E;
+    --onyx-2:#1B1618;
+    --ivory:#F6EFE4;
+    --gold:#CBA135;
+    --gold-soft:#E8CE8A;
+    --wine:#6E1423;
+    --taupe:#B79C86;
+    --whatsapp:#25D366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--onyx);
+    color:var(--ivory);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Logo ---------- */
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo svg{width:46px;height:46px;flex-shrink:0;}
+  .logo-text{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--ivory);line-height:1;}
+  .logo-text span{display:block;font-family:'Manrope',sans-serif;font-weight:500;font-size:0.58rem;letter-spacing:0.32em;color:var(--gold-soft);margin-top:4px;text-transform:uppercase;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(16,13,14,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(203,161,53,0.18);
+  }
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+  nav ul{display:flex;gap:34px;list-style:none;}
+  nav a{font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--ivory);opacity:0.85;transition:opacity .2s, color .2s;}
+  nav a:hover{opacity:1;color:var(--gold-soft);}
+  .nav-cta{
+    display:flex;align-items:center;gap:8px;
+    background:var(--whatsapp);color:#fff;padding:10px 18px;border-radius:999px;
+    font-size:0.82rem;font-weight:700;letter-spacing:0.02em;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,211,102,.35);}
+  .menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .menu-toggle span{width:24px;height:2px;background:var(--ivory);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding-top:90px;
+  }
+  .hero-bg{position:absolute;inset:0;z-index:0;}
+  .hero-bg img{opacity:0.42;}
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(16,13,14,0.55) 0%, rgba(16,13,14,0.75) 55%, var(--onyx) 100%);
+  }
+  .hero-content{position:relative;z-index:1;max-width:680px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:0.78rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-soft);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.03;color:var(--ivory);margin-bottom:22px;}
+  .hero h1 em{font-style:italic;color:var(--gold-soft);}
+  .hero p{font-size:1.05rem;line-height:1.65;color:rgba(246,239,228,0.78);max-width:480px;margin-bottom:34px;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:16px;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--whatsapp);color:#fff;padding:16px 30px;border-radius:999px;
+    font-weight:700;font-size:0.95rem;
+    box-shadow:0 10px 30px rgba(37,211,102,.28);
+    transition:transform .2s;
+  }
+  .btn-primary:hover{transform:translateY(-3px);}
+  .btn-secondary{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid rgba(246,239,228,0.35);color:var(--ivory);padding:16px 28px;border-radius:999px;
+    font-weight:600;font-size:0.95rem;transition:border-color .2s, background .2s;
+  }
+  .btn-secondary:hover{border-color:var(--gold);background:rgba(203,161,53,0.08);}
+
+  /* ---------- Section headings ---------- */
+  .section{padding:110px 0;}
+  .section-head{max-width:620px;margin-bottom:60px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:clamp(2rem,4vw,2.8rem);color:var(--ivory);}
+  .section-head p{color:rgba(246,239,228,0.65);margin-top:16px;font-size:1rem;line-height:1.6;}
+  .divider{width:1px;height:0;}
+
+  /* ---------- Services ---------- */
+  .services{background:var(--onyx-2);}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(203,161,53,0.15);border:1px solid rgba(203,161,53,0.15);}
+  .service-card{background:var(--onyx-2);padding:42px 34px;transition:background .25s;}
+  .service-card:hover{background:#221C1F;}
+  .service-num{font-family:'Fraunces',serif;font-size:0.85rem;color:var(--gold);margin-bottom:22px;letter-spacing:0.08em;}
+  .service-card h3{font-size:1.35rem;color:var(--ivory);margin-bottom:12px;}
+  .service-card p{font-size:0.92rem;color:rgba(246,239,228,0.6);line-height:1.6;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:220px;
+    gap:14px;
+  }
+  .gallery-item{position:relative;overflow:hidden;border-radius:6px;}
+  .gallery-item img{transition:transform .5s ease;}
+  .gallery-item:hover img{transform:scale(1.08);}
+  .gallery-item .tag{
+    position:absolute;left:14px;bottom:14px;z-index:2;
+    font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ivory);
+    background:rgba(16,13,14,0.55);backdrop-filter:blur(4px);padding:6px 12px;border-radius:999px;
+  }
+  .gallery-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 55%, rgba(16,13,14,0.75) 100%);}
+  .gallery-item.tall{grid-row:span 2;}
+
+  /* ---------- Why us ---------- */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .why-img{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/5;}
+  .why-list{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:22px;}
+  .why-list li{display:flex;gap:16px;align-items:flex-start;}
+  .why-icon{
+    width:40px;height:40px;flex-shrink:0;border-radius:50%;
+    border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold-soft);
+    font-family:'Fraunces',serif;font-style:italic;
+  }
+  .why-list h4{font-size:1.05rem;color:var(--ivory);margin-bottom:4px;font-family:'Fraunces',serif;font-weight:500;}
+  .why-list p{font-size:0.9rem;color:rgba(246,239,228,0.6);}
+
+  /* ---------- CTA / Contact ---------- */
+  .cta{
+    position:relative;background:linear-gradient(135deg, var(--wine), #431019);
+    border-radius:18px;padding:70px 60px;overflow:hidden;
+  }
+  .cta::before{
+    content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;
+    border-radius:50%;border:1px solid rgba(232,206,138,0.25);
+  }
+  .cta::after{
+    content:"";position:absolute;right:20px;bottom:-90px;width:220px;height:220px;
+    border-radius:50%;border:1px solid rgba(232,206,138,0.18);
+  }
+  .cta-inner{position:relative;z-index:1;max-width:560px;}
+  .cta h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:18px;}
+  .cta p{color:rgba(246,239,228,0.8);font-size:1rem;margin-bottom:32px;line-height:1.6;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:60px 0 40px;border-top:1px solid rgba(203,161,53,0.15);}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:40px;}
+  .footer-col h4{font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:16px;}
+  .footer-col p, .footer-col a{font-size:0.92rem;color:rgba(246,239,228,0.65);line-height:2;display:block;}
+  .footer-bottom{border-top:1px solid rgba(246,239,228,0.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:0.8rem;color:rgba(246,239,228,0.45);}
+
+  /* ---------- Floating WhatsApp ---------- */
+  .float-whatsapp{
+    position:fixed;right:24px;bottom:24px;z-index:200;
+    display:flex;align-items:center;gap:10px;
+    background:var(--whatsapp);color:#fff;padding:16px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    animation:pulse 2.4s infinite;
+  }
+  .float-whatsapp span{max-width:0;overflow:hidden;white-space:nowrap;font-weight:700;font-size:0.9rem;transition:max-width .35s ease;}
+  .float-whatsapp:hover span{max-width:160px;padding-left:2px;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.45), 0 10px 30px rgba(0,0,0,0.35);}
+    70%{box-shadow:0 0 0 14px rgba(37,211,102,0), 0 10px 30px rgba(0,0,0,0.35);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0), 0 10px 30px rgba(0,0,0,0.35);}
+  }
+
+  @media (max-width:900px){
+    nav, .nav-cta{display:none;}
+    .menu-toggle{display:flex;}
+    .service-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px;}
+    .why{grid-template-columns:1fr;}
+    .cta{padding:50px 26px;}
+    .footer-grid{gap:30px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap container">
+    <a href="#top" class="logo" aria-label="Salón La Negra - Inicio">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28.5" stroke="#CBA135" stroke-width="1.2"/>
+        <path d="M30 12C24 18 21 24 21 30C21 36.6 25 41 30 41C35 41 39 36.6 39 30" stroke="#E8CE8A" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M17 33C19 40 24 45 30 45C36 45 41 40 43 33" stroke="#CBA135" stroke-width="1.2" stroke-linecap="round"/>
+        <text x="30" y="27" text-anchor="middle" font-family="Fraunces, serif" font-size="15" font-weight="600" fill="#F6EFE4">LN</text>
+      </svg>
+      <div class="logo-text">La Negra<span>Salón de belleza</span></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/18094154582?text=Hola%20Sal%C3%B3n%20La%20Negra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">
+      WhatsApp
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b7?w=1600&q=80&auto=format&fit=crop" alt="Salón de belleza La Negra">
+  </div>
+  <div class="container hero-content">
+    <div class="eyebrow">Santo Domingo, RD</div>
+    <h1>Tu cabello,<br><em>tu corona.</em></h1>
+    <p>En Salón La Negra transformamos cada visita en una experiencia. Cortes, color, alisados y peinados hechos con precisión y con el cuidado que tu cabello merece.</p>
+    <div class="btn-row">
+      <a class="btn-primary" href="https://wa.me/18094154582?text=Hola%20Sal%C3%B3n%20La%20Negra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.7.44 3.36 1.28 4.83L2 22l5.42-1.38a9.9 9.9 0 0 0 4.62 1.15h.01c5.46 0 9.9-4.45 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.02h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.11.82.83-3.03-.2-.31a8.19 8.19 0 0 1-1.26-4.37c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.81c0 4.54-3.7 8.2-8.24 8.2Zm4.51-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.24-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.24-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+        Agendar por WhatsApp
+      </a>
+      <a class="btn-secondary" href="#galeria">Ver galería</a>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="servicios">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Servicios</div>
+      <h2>Cada servicio, a tu medida</h2>
+      <p>Desde un corte clásico hasta una transformación completa. Nuestro equipo domina todas las texturas de cabello.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Cortes de cabello</h3>
+        <p>Cortes clásicos, modernos y a la moda para toda textura de cabello, adaptados a tu rostro y estilo de vida.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Color y mechas</h3>
+        <p>Coloración, balayage y mechas con productos de calidad que cuidan la fibra capilar.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Alisados y tratamientos</h3>
+        <p>Keratina, hidratación profunda y tratamientos reconstructivos para un cabello sano y brillante.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Peinados y recogidos</h3>
+        <p>Peinados para eventos, bodas y ocasiones especiales, con acabados que duran todo el día.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>Cabello texturizado y rizado</h3>
+        <p>Cortes y definición de rizos especializados para cabello natural y texturizado.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>Extensiones</h3>
+        <p>Aplicación de extensiones para dar volumen y largo de forma natural y duradera.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Galería</div>
+      <h2>Estilos que hablan por sí solos</h2>
+      <p>Una muestra de los cortes y estilos que creamos cada semana en el salón.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=80&auto=format&fit=crop" alt="Corte de cabello moderno">
+        <div class="tag">Corte moderno</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=80&auto=format&fit=crop" alt="Cabello rizado natural">
+        <div class="tag">Rizos definidos</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=700&q=80&auto=format&fit=crop" alt="Color y mechas">
+        <div class="tag">Color</div>
+      </div>
+      <div class="gallery-item tall">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700&q=80&auto=format&fit=crop" alt="Peinado elegante">
+        <div class="tag">Peinado de evento</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=700&q=80&auto=format&fit=crop" alt="Corte trenzado">
+        <div class="tag">Trenzas</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&q=80&auto=format&fit=crop" alt="Estilo de salón">
+        <div class="tag">Styling</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="nosotros">
+  <div class="container why">
+    <div class="why-img">
+      <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=800&q=80&auto=format&fit=crop" alt="Estilista trabajando en salón">
+    </div>
+    <div>
+      <div class="eyebrow">Nosotros</div>
+      <h2>Un salón hecho para realzar tu belleza</h2>
+      <ul class="why-list">
+        <li>
+          <div class="why-icon">✦</div>
+          <div>
+            <h4>Estilistas expertos</h4>
+            <p>Profesionales formados en las últimas técnicas de corte y color.</p>
+          </div>
+        </li>
+        <li>
+          <div class="why-icon">✦</div>
+          <div>
+            <h4>Productos de calidad</h4>
+            <p>Trabajamos con líneas profesionales que cuidan tu cabello a largo plazo.</p>
+          </div>
+        </li>
+        <li>
+          <div class="why-icon">✦</div>
+          <div>
+            <h4>Ambiente cómodo</h4>
+            <p>Un espacio pensado para que te relajes mientras te consentimos.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="container">
+    <div class="cta">
+      <div class="cta-inner">
+        <h2>Agenda tu cita hoy mismo</h2>
+        <p>Escríbenos por WhatsApp y te confirmamos tu cita en minutos. Estamos listos para consentir tu cabello.</p>
+        <a class="btn-primary" href="https://wa.me/18094154582?text=Hola%20Sal%C3%B3n%20La%20Negra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.7.44 3.36 1.28 4.83L2 22l5.42-1.38a9.9 9.9 0 0 0 4.62 1.15h.01c5.46 0 9.9-4.45 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.02h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.11.82.83-3.03-.2-.31a8.19 8.19 0 0 1-1.26-4.37c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.81c0 4.54-3.7 8.2-8.24 8.2Zm4.51-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.24-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.24-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+          809-415-4582
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom:6px;">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
+            <circle cx="30" cy="30" r="28.5" stroke="#CBA135" stroke-width="1.2"/>
+            <path d="M30 12C24 18 21 24 21 30C21 36.6 25 41 30 41C35 41 39 36.6 39 30" stroke="#E8CE8A" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M17 33C19 40 24 45 30 45C36 45 41 40 43 33" stroke="#CBA135" stroke-width="1.2" stroke-linecap="round"/>
+            <text x="30" y="27" text-anchor="middle" font-family="Fraunces, serif" font-size="15" font-weight="600" fill="#F6EFE4">LN</text>
+          </svg>
+          <div class="logo-text">La Negra<span>Salón de belleza</span></div>
+        </div>
+        <p style="max-width:280px;margin-top:10px;">Salón de belleza en Santo Domingo especializado en cortes, color y tratamientos capilares.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/18094154582" target="_blank" rel="noopener">WhatsApp: 809-415-4582</a>
+        <a href="#contacto">Agendar cita</a>
+      </div>
+      <div class="footer-col">
+        <h4>Horario</h4>
+        <p>Lun - Sáb: 9:00am - 7:00pm</p>
+        <p>Domingo: Cerrado</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Salón La Negra. Todos los derechos reservados.</span>
+      <span>Santo Domingo, República Dominicana</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-whatsapp" href="https://wa.me/18094154582?text=Hola%20Sal%C3%B3n%20La%20Negra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.7.44 3.36 1.28 4.83L2 22l5.42-1.38a9.9 9.9 0 0 0 4.62 1.15h.01c5.46 0 9.9-4.45 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.02h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.11.82.83-3.03-.2-.31a8.19 8.19 0 0 1-1.26-4.37c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.81c0 4.54-3.7 8.2-8.24 8.2Zm4.51-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.24-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.24-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+  <span>Escríbenos</span>
+</a>
+
+<script>
+  document.querySelector('.menu-toggle').addEventListener('click', function(){
+    const nav = document.querySelector('nav');
+    const cta = document.querySelector('.nav-cta');
+    const isOpen = nav.style.display === 'block';
+    nav.style.display = isOpen ? 'none' : 'block';
+    cta.style.display = isOpen ? 'none' : 'inline-flex';
+  });
+</script>
+
+</body>
+</html>
